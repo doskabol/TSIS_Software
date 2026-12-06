@@ -1,0 +1,24 @@
+sequenceDiagram
+  actor Visitor
+  participant Page as Static HTML page
+  participant App as app.js
+  participant Store as localStorage
+  participant DOM as Page DOM and metadata
+
+  Visitor->>Page: Open a static page URL
+  Page->>App: Load deferred app.js
+  App->>Store: Read portfolio-language
+  Store-->>App: Saved locale or no value
+  App->>App: Normalize locale to en, ru, or kk
+  App->>DOM: Render page copy and set html lang
+  App->>DOM: Update title, description and accessibility labels
+  Visitor->>DOM: Select KZ, RU, or EN
+  DOM->>App: Dispatch language button click
+  App->>App: Select matching translation dictionary
+  App->>DOM: Re-render current page and metadata
+  App->>Store: Save normalized locale
+  Visitor->>Page: Navigate to another static HTML page
+  Page->>App: Load app.js again
+  App->>Store: Read saved locale
+  Store-->>App: Previously selected locale
+  App->>DOM: Render new page in saved locale

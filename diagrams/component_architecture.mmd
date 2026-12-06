@@ -1,0 +1,36 @@
+flowchart LR
+  subgraph StaticPages[Static HTML pages]
+    Home[index.html]
+    About[about.html]
+    Experience[experience.html]
+    Leadership[leadership.html]
+    International[international.html]
+    Contact[contact.html]
+  end
+
+  CSS[styles.css<br/>layout, themes, responsive rules]
+  JS[app.js<br/>translations, rendering, controls]
+  Storage[(localStorage<br/>language and theme preference)]
+  Assets[assets/<br/>photos and favicon]
+  Host[InfinityFree htdocs<br/>static file hosting]
+
+  Host --> Home
+  Host --> About
+  Host --> Experience
+  Host --> Leadership
+  Host --> International
+  Host --> Contact
+  Home --> CSS
+  About --> CSS
+  Experience --> CSS
+  Leadership --> CSS
+  International --> CSS
+  Contact --> CSS
+  Home --> JS
+  About --> JS
+  Experience --> JS
+  Leadership --> JS
+  International --> JS
+  Contact --> JS
+  JS <--> Storage
+  JS --> Assets
